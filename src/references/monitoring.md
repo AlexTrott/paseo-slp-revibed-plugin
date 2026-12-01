@@ -30,7 +30,7 @@ stalls and stable candidates/findings to Lead, bounded with evidence and
 attention needed; Lead reports to Supervisor under its role. Peer→Lead and
 assigned Lead→Supervisor use pinned
 routes; a parent label resolves a missing recipient only when that relation
-matches. Informational reports need no acknowledgment prompt.
+matches. Upward reports use notifyOnFinish=false; no acknowledgments.
 
 Without a semantic event bridge, record the coverage gap: finish callbacks
 do not prove mid-task detection. Use explicit material reports and a

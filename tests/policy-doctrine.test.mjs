@@ -257,6 +257,10 @@ test('Supervisor decision relays suppress acknowledgment finish wakes and preser
     /Use notifyOnFinish=true on create\/follow-up except Supervisor relays of rulings\/decisions to Lead: send_agent_prompt with notifyOnFinish=false avoids acknowledgment wakes;/,
     /Lead-level pushes \(BLOCKED, handback, milestones\), bounded heartbeat and Human wakes remain\./);
   assert.doesNotMatch(read(monitoring), /Use notifyOnFinish=true on create\/follow-up\./);
+  // A child's report to its parent must not subscribe to the parent's turn end:
+  // with finish wakes armed in both directions, parent and child wake each
+  // other on every turn end and neither settles.
+  pins(monitoring, /Upward reports use notifyOnFinish=false; no acknowledgments\./);
   // The relay exception must fit the file's preceding whitespace-word budget.
   assert.ok(raw(monitoring).trim().split(/\s+/u).length <= 910);
 });
